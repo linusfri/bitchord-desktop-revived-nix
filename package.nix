@@ -67,6 +67,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   postPatch = ''
     cat ${./nix-distribution.gradle.kts} >> desktopApp/build.gradle.kts
+
+    # AWT names the X11 WM_CLASS after the outermost thread that invokes it.
+    # If we do this then the application will be named `com-music-bitchord-desktop-MainKt`.
+    # MainKt because thats the class that invokes the program.
+    substituteInPlace desktopApp/src/main/kotlin/com/music/bitchord/desktop/Main.kt \
+      --replace-fail "fun main() {" "fun main() { java.awt.Toolkit.getDefaultToolkit()"
   '';
 
   nativeBuildInputs = [
