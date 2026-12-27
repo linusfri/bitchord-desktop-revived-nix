@@ -56,13 +56,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "bitchord-desktop-revived";
-  version = "1.11.0";
+  version = "1.11.1";
 
   src = fetchFromGitHub {
     owner = "Bntagaaa";
     repo = "BitChord-Desktop-Revived";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-boa6mm9hamXWgIDtHRB6o5pYvM3Fpe6bRF0RuBbuAlA=";
+    hash = "sha256-nIImtQnwLtwELXStDGnS2RhT3BnaLsN4oLwldLuApFg=";
   };
 
   postPatch = ''
